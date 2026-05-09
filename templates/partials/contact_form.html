@@ -1,0 +1,60 @@
+<form
+    hx-post="/contact?lang={{ lang }}"
+    hx-target="#contact-form-container"
+    hx-swap="innerHTML"
+    class="space-y-10"
+>
+    {{ form.hidden_tag() }}
+
+    {% if errors %}
+    <div class="border-l-2 border-venezuela-red pl-4 py-2">
+        <ul class="space-y-2">
+            {% for error in errors %}
+            <li class="text-venezuela-red font-mono text-xs flex items-center gap-2">
+                <svg class="w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                {{ error }}
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <div class="space-y-8">
+        <div>
+            <label for="name" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-slate mb-3">{{ t.form_label_name }}</label>
+            {{ form.name(class="input-minimal", placeholder=t.form_placeholder_name, autocomplete="name") }}
+        </div>
+
+        <div>
+            <label for="email" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-slate mb-3">{{ t.form_label_email }}</label>
+            {{ form.email(class="input-minimal", placeholder=t.form_placeholder_email, autocomplete="email", type="email") }}
+        </div>
+
+        <div>
+            <label for="company" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-slate mb-3">{{ t.form_label_company }}</label>
+            {{ form.company(class="input-minimal", placeholder=t.form_placeholder_company, autocomplete="organization") }}
+        </div>
+
+        <div>
+            <label for="message" class="block font-mono text-[10px] uppercase tracking-[0.2em] text-slate mb-3">
+                {{ t.form_label_message }} <span class="text-slate/50 normal-case tracking-normal font-serif text-xs">{{ t.form_label_message_optional }}</span>
+            </label>
+            {{ form.message(class="input-minimal h-32 resize-none", placeholder=t.form_placeholder_message) }}
+        </div>
+    </div>
+
+    <div class="pt-4">
+        <button type="submit" class="btn-outline w-full flex items-center justify-center gap-3">
+            <span>{{ t.form_button_send }}</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+            </svg>
+        </button>
+
+        <p class="text-center mt-4 font-mono text-[10px] text-slate/50 tracking-wider">
+            {{ t.form_privacy_note }}
+        </p>
+    </div>
+</form>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}{{ t.page_title }}{% endblock %}
+
+{% block content %}
+<section class="relative min-h-[70vh] flex items-center justify-center px-6 pt-32 z-10">
+    <div class="max-w-xl mx-auto w-full">
+        {% if error_404 %}
+            {% include "partials/error_404.html" %}
+        {% elif error_500 %}
+            {% include "partials/error_500.html" %}
+        {% endif %}
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="relative py-12 px-6 border-t border-parchment/5 z-10 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-3">
+            <div class="w-6 h-6 border border-venezuela-yellow/40 flex items-center justify-center">
+                <svg class="w-3 h-3 text-venezuela-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                </svg>
+            </div>
+            <span class="font-mono text-xs text-slate tracking-tight">AKUJI<span class="text-venezuela-yellow">SEC</span></span>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <span class="font-mono text-[10px] uppercase tracking-[0.15em] text-slate">
+                &copy; {{ now.year if now else '2024' }} {{ t.footer_copyright }}
+            </span>
+        </div>
+    </div>
+</footer>
+{% endblock %}

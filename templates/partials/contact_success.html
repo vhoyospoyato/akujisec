@@ -1,0 +1,30 @@
+<div class="py-12">
+    <div class="flex items-start gap-4 mb-6">
+        <div class="w-10 h-10 border border-venezuela-yellow/40 flex items-center justify-center flex-shrink-0 mt-1">
+            <svg class="w-5 h-5 text-venezuela-yellow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13l4 4L19 7"/>
+            </svg>
+        </div>
+        <div>
+            <h3 class="font-mono text-lg text-parchment tracking-tight mb-2">{{ t.success_heading }}</h3>
+            <p class="text-slate font-serif text-base leading-relaxed">
+                {{ t.success_body | replace('{name}', name) }}
+            </p>
+        </div>
+    </div>
+
+    <button
+        hx-get="{% if lang == 'es' %}/es{% else %}/{% endif %}"
+        hx-target="body"
+        hx-push-url="true"
+        class="group inline-flex items-center gap-3 font-mono text-xs uppercase tracking-[0.15em] text-venezuela-yellow hover:text-parchment transition-colors duration-300"
+    >
+        <svg class="w-4 h-4 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+        </svg>
+        <span class="relative">
+            {{ t.success_back_button }}
+            <span class="absolute bottom-0 left-0 w-full h-px bg-current transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></span>
+        </span>
+    </button>
+</div>
